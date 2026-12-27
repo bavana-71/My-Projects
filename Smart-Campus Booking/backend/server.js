@@ -21,33 +21,17 @@ const server = http.createServer(app);
 // ==================================================
 
 const allowedOrigin = (origin, callback) => {
-    // Allow requests without an Origin header
-    // and local development environments.
-    const isLocalhost =
-        /^http:\/\/localhost:(3000|3001|3002|3003|3004|3005|3006|3007|3008|3009|3010)$/.test(origin || '');
-
-    // Main production Vercel domain
-    const isProductionVercel =
-        origin === 'https://smart-campus-booking-frontend.vercel.app';
-
-    // Vercel preview deployment domains
-    const isVercelPreview =
-        /^https:\/\/smart-campus-booking-frontend-[a-z0-9-]+\.vercel\.app$/.test(origin || '');
-
-    const allowed =
+    if (
         !origin ||
-        isLocalhost ||
-        isProductionVercel ||
-        isVercelPreview;
-
-    if (allowed) {
-        callback(null, true);
-    } else {
-        console.log('[CORS] Blocked origin:', origin);
-        callback(new Error('Not allowed by CORS'));
+        /^http:\/\/localhost:(3000|3001|3002|3003|3004|3005|3006|3007|3008|3009|3010)$/.test(origin) ||
+        /^https:\/\/([a-z0-9-]+\.)*vercel\.app$/i.test(origin)
+    ) {
+        return callback(null, true);
     }
-};
 
+    console.log('Blocked CORS origin:', origin);
+    return callback(new Error('Not allowed by CORS'));
+};
 // ==================================================
 // SOCKET.IO CONFIGURATION
 // ==================================================
