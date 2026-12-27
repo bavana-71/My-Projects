@@ -16,13 +16,29 @@ dotenv.config();
 const app = express();
 const server = http.createServer(app);
 
-// ---------------- CORS CONFIGURATION ----------------
+// ==================================================
+// CORS CONFIGURATION
+// ==================================================
 
 const allowedOrigin = (origin, callback) => {
+    // Allow requests without an Origin header
+    // and local development environments.
+    const isLocalhost =
+        /^http:\/\/localhost:(3000|3001|3002|3003|3004|3005|3006|3007|3008|3009|3010)$/.test(origin || '');
+
+    // Main production Vercel domain
+    const isProductionVercel =
+        origin === 'https://smart-campus-booking-frontend.vercel.app';
+
+    // Vercel preview deployment domains
+    const isVercelPreview =
+        /^https:\/\/smart-campus-booking-frontend-[a-z0-9-]+\.vercel\.app$/.test(origin || '');
+
     const allowed =
         !origin ||
-        /^http:\/\/localhost:(3000|3001|3002|3003|3004|3005|3006|3007|3008|3009|3010)$/.test(origin) ||
-        /^https:\/\/smart-campus-booking-frontend(-[a-z0-9-]+)?\.vercel\.app$/.test(origin);
+        isLocalhost ||
+        isProductionVercel ||
+        isVercelPreview;
 
     if (allowed) {
         callback(null, true);
@@ -32,7 +48,9 @@ const allowedOrigin = (origin, callback) => {
     }
 };
 
-// ---------------- SOCKET.IO ----------------
+// ==================================================
+// SOCKET.IO CONFIGURATION
+// ==================================================
 
 const io = new Server(server, {
     cors: {
@@ -42,7 +60,9 @@ const io = new Server(server, {
     }
 });
 
-// ---------------- MIDDLEWARE ----------------
+// ==================================================
+// MIDDLEWARE
+// ==================================================
 
 app.use(cors({
     origin: allowedOrigin,
@@ -52,7 +72,9 @@ app.use(cors({
 
 app.use(express.json());
 
-// ---------------- MONGODB CONNECTION ----------------
+// ==================================================
+// MONGODB CONNECTION
+// ==================================================
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
@@ -62,7 +84,9 @@ mongoose.connect(process.env.MONGO_URI)
         console.error('MongoDB connection error:', err);
     });
 
-// ---------------- ROUTES ----------------
+// ==================================================
+// ROUTES
+// ==================================================
 
 const authRoutes = require('./routes/auth');
 const bookingRoutes = require('./routes/booking');
@@ -90,7 +114,9 @@ app.use('/api/chatbot', chatbotRoutes);
 // Admin
 app.use('/api/admin', adminRoutes);
 
-// ---------------- AUTO-CANCEL CRON JOB ----------------
+// ==================================================
+// AUTO-CANCEL CRON JOB
+// ==================================================
 
 cron.schedule('* * * * *', async () => {
     try {
@@ -133,7 +159,9 @@ cron.schedule('* * * * *', async () => {
     }
 });
 
-// ---------------- SOCKET.IO CONNECTION ----------------
+// ==================================================
+// SOCKET.IO CONNECTION
+// ==================================================
 
 io.on('connection', (socket) => {
 
@@ -145,7 +173,9 @@ io.on('connection', (socket) => {
 
 });
 
-// ---------------- SERVER START ----------------
+// ==================================================
+// SERVER START
+// ==================================================
 
 const PORT = process.env.PORT || 5000;
 
@@ -153,6 +183,8 @@ server.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
 
-// ---------------- EXPORT ----------------
+// ==================================================
+// EXPORT
+// ==================================================
 
 module.exports = { io };
