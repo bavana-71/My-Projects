@@ -1,0 +1,190 @@
+{
+  "GROUND FLOOR": {
+    "L001": {
+      "name": "HOD Room / S&H Department",
+      "description": "In ground floor your first room..."
+    },
+    "L002": {
+      "name": "Electrical Machines Lab",
+      "description": "next to HOD room..."
+    },
+    "L004": {
+      "name": "Chemistry Laboratory ground floor",
+      "description": "In ground floor near the mainstairs 2..."
+    },
+    "L006": {
+      "name": "COE Office",
+      "description": "next to the ground floor lift..."
+    },
+    "L007": {
+      "name": "Boys Washroom",
+      "description": "From the end of ground floor corridor take left..."
+    },
+    "L008": {
+      "name": "Girls Washroom",
+      "description": "It's in the end of ground floor corridor..."
+    },
+    "Lift": {
+      "name": "Lift",
+      "description": "walk through the amenity centre you'll see a slanting slope where the ground floor lift is located..."
+    },
+    "Cafeteria": {
+      "name": "Cafeteria",
+      "description": "Behind amenity center(xerox centre)..."
+    }
+  },
+  "FIRST FLOOR": {
+    "L101": {
+      "name": "EEE",
+      "description": "From mainstairs 1 your left dead end will be...."
+    },
+    "L102": {
+      "name": "IT A",
+      "description": "From mainstairs1 your left second room..."
+    },
+    "L103": {
+      "name": "IT B",
+      "description": "straight to mainstairs 1..."
+    },
+    "L105": {
+      "name": "Civil",
+      "description": "From first floor notice board your left dead end..."
+    },
+    "L106": {
+      "name": "AIDS A",
+      "description": "From first floor notice board your left first room..."
+    },
+    "L107": {
+      "name": "AIDS B",
+      "description": "From mainstairs2  your right second room..."
+    },
+    "L108": {
+      "name": "Mechanical class",
+      "description": "From mainstairs2 first floor right dead end..."
+    },
+    "L110": {
+      "name": "Examination Cell",
+      "description": "From first floor lift your right first room"
+    },
+    "L111": {
+      "name": "ECE A",
+      "description": "From first floor lift your left first room..."
+    },
+    "L112": {
+      "name": "ECE B",
+      "description": "From first floor lift your left second room..."
+    },
+    "L113": {
+      "name": "ECE C",
+      "description": "From first floor lift your left third room..."
+    },
+    "L115": {
+      "name": "Ladies Toilet",
+      "description": "Behind the drinking water corner..."
+    },
+    "Gents Toilet": {
+      "name": "Gents Toilet",
+      "description": "From mainstairs2 your first left to drinking water centre will be...."
+    },
+    "Dept. of Mathematics": {
+      "name": "Deptartment of Mathematics",
+      "description": "From mainstairs1 right second room.."
+    }
+  },
+  "SECOND FLOOR": {
+    "L201": {
+      "name": "Seminar Halls",
+      "description": "From mainstairs1 second floor left dead end..."
+    },
+    "L202": {
+      "name": "Seminar Halls",
+      "description": "From mainstairs1 second floor left dead end..."
+    },
+    "L203": {
+      "name": "Department of English",
+      "description": "straight to the mainstairs1..."
+    },
+    "L204": {
+      "name": "Department of Chemistry",
+      "description": "From mainstairs1 your right second room..."
+    },
+    "L205": {
+      "name": "Department of Physics",
+      "description": "From drinking water corner your  left third room..."
+    },
+    "L206": {
+      "name": "Mathematics Research Centre",
+      "description": "From drinking water corner your second left room..."
+    },
+    "L207": {
+      "name": "Language Lab",
+      "description": "From notice board near main stairs2 your left first room..."
+    },
+    "L208": {
+      "name": "Computer Centre 1",
+      "description": "From notice board near main stairs2 your right first room..."
+    },
+    "L209": {
+      "name": "Computer Centre 2",
+      "description": "From Notice board near main stairs2 your right second room..."
+    },
+    "L210": {
+      "name": "Valuation Hall",
+      "description": "from second floor lift your right first room..."
+    },
+    "L211": {
+      "name": "MDE",
+      "description": "from second floor lift your left first room..."
+    },
+    "L212": {
+      "name": "BME A",
+      "description": "from second floor lift your second left room..."
+    },
+    "L213": {
+      "name": "BME B",
+      "description": "from second floor lift your third left room..."
+    },
+    "L214": {
+      "name": "Ladies Toilet",
+      "description": "left to drinking water corner and also the another washroom is  behind the drinking water corner..."
+    },
+    "L215": {
+      "name": "Ladies Toilet",
+      "description": "left to drinking water corner and also the another washroom is  behind the drinking water corner..."
+    }
+  },
+  "THIRD FLOOR": {
+    "L301": {
+      "name": "CSE A",
+      "description": "dead left end of third floor..."
+    },
+    "L302": {
+      "name": "CSE B",
+      "description": "mainstairs1 left second room..."
+    },
+    "L303": {
+      "name": "CSE C",
+      "description": "straight to mainstairs1..."
+    },
+    "L304": {
+      "name": "AIML",
+      "description": "mainstairs1 right second room..."
+    },
+    "L309": {
+      "name": "Boys Toilet",
+      "description": "Behind the drinking water center..."
+    },
+    "L310": {
+      "name": "Ladies Toilet",
+      "description": "left to drinking water corner..."
+    },
+    "Chemistry lab third floor": {
+      "name": "Chemistry lab third floor",
+      "description": "straight to mainstairs2..."
+    },
+    "Physics lab": {
+      "name": "Physics lab",
+      "description": "From mainstairs2 right second room..."
+    }
+  }
+}
