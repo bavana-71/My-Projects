@@ -18,26 +18,16 @@ const server = http.createServer(app);
 
 // ---------------- CORS CONFIGURATION ----------------
 
-const allowedOrigins = [
-    'http://localhost:3000',
-    'http://localhost:3001',
-    'http://localhost:3002',
-    'http://localhost:3003',
-    'http://localhost:3004',
-    'http://localhost:3005',
-    'http://localhost:3006',
-    'http://localhost:3007',
-    'http://localhost:3008',
-    'http://localhost:3009',
-    'http://localhost:3010',
-    'https://smart-campus-booking-frontend.vercel.app'
-];
-
 const allowedOrigin = (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    const allowed =
+        !origin ||
+        /^http:\/\/localhost:(3000|3001|3002|3003|3004|3005|3006|3007|3008|3009|3010)$/.test(origin) ||
+        /^https:\/\/smart-campus-booking-frontend(-[a-z0-9-]+)?\.vercel\.app$/.test(origin);
+
+    if (allowed) {
         callback(null, true);
     } else {
-        console.error('Blocked CORS origin:', origin);
+        console.log('[CORS] Blocked origin:', origin);
         callback(new Error('Not allowed by CORS'));
     }
 };
@@ -47,7 +37,7 @@ const allowedOrigin = (origin, callback) => {
 const io = new Server(server, {
     cors: {
         origin: allowedOrigin,
-        methods: ['GET', 'POST', 'PUT', 'DELETE'],
+        methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
         credentials: true
     }
 });
@@ -56,6 +46,7 @@ const io = new Server(server, {
 
 app.use(cors({
     origin: allowedOrigin,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
     credentials: true
 }));
 
@@ -103,11 +94,6 @@ app.use('/api/admin', adminRoutes);
 
 cron.schedule('* * * * *', async () => {
     try {
-        // Avoid database operations before MongoDB connects
-        if (mongoose.connection.readyState !== 1) {
-            return;
-        }
-
         const bookings = await Booking.find({
             status: 'confirmed',
             checkInTime: null,
@@ -117,6 +103,7 @@ cron.schedule('* * * * *', async () => {
         });
 
         for (const booking of bookings) {
+
             booking.status = 'cancelled';
 
             // Existing resource update logic retained
@@ -149,11 +136,13 @@ cron.schedule('* * * * *', async () => {
 // ---------------- SOCKET.IO CONNECTION ----------------
 
 io.on('connection', (socket) => {
+
     console.log('User connected:', socket.id);
 
     socket.on('disconnect', () => {
         console.log('User disconnected:', socket.id);
     });
+
 });
 
 // ---------------- SERVER START ----------------
