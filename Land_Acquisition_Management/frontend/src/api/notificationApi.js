@@ -1,0 +1,1 @@
+import {api} from './client';export const notificationApi={list:()=>api.get('/notifications'),ministryProposals:()=>api.get('/notifications/ministry-proposals'),read:id=>api.patch(`/notifications/${id}/read`),readAll:()=>api.patch('/notifications/read-all')};

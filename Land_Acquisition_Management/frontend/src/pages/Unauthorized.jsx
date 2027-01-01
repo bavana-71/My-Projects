@@ -1,0 +1,1 @@
+export default function Unauthorized(){return <div className="center-page"><div className="panel"><h1>Access restricted</h1><p>Your account does not have permission to view this area.</p><a className="primary link-btn" href="/">Return to dashboard</a></div></div>}

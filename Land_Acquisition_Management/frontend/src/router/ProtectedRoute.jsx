@@ -1,0 +1,2 @@
+import {Navigate,useLocation} from 'react-router-dom';import {useAuth,rolePath} from '../contexts/AuthContext';export default function ProtectedRoute({roles,children}){const {user,loading}=useAuth(),loc=useLocation();if(loading)return <div className="page-loading">Loading Land Portal…</div>;if(!user)return <Navigate to="/login" replace state={{from:loc.pathname}}/>;if(roles&&!roles.includes(user.role))return <Navigate to="/unauthorized" replace/>;return children}
+export {rolePath};

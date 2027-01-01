@@ -1,0 +1,1 @@
+import {api} from './client';export const caseApi={list:p=>api.get('/cases',{params:p}),get:id=>api.get(`/cases/${id}`),assign:(id,d)=>api.post(`/cases/${id}/assign`,d),survey:(id,d)=>api.post(`/cases/${id}/survey`,d),timeline:id=>api.get(`/cases/${id}/timeline`)};

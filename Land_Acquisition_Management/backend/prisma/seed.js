@@ -1,0 +1,44 @@
+import bcrypt from 'bcryptjs';
+import {PrismaClient} from '@prisma/client';
+const prisma=new PrismaClient();
+const passwordHash=await bcrypt.hash('Land@2026',12);
+const userData=[
+ {name:'Central Ministry',email:'central@example.com',role:'MINISTRY',phone:'9000000001'},
+ {name:'Karthik Rao',email:'district@example.com',role:'DISTRICT',phone:'9000000005'},
+ {name:'Divya Krishnan',email:'district2@example.com',role:'DISTRICT',phone:'9000000006'},
+ {name:'Nila Raman',email:'landowner@example.com',role:'LANDOWNER',phone:'9000000007'},
+ {name:'Vikram Das',email:'landowner2@example.com',role:'LANDOWNER',phone:'9000000008'},
+ {name:'Justice Lia Menon',email:'larr@example.com',role:'LARR',phone:'9000000009'},
+ {name:'Advocate Suresh Pillai',email:'larr2@example.com',role:'LARR',phone:'9000000010'},
+ {name:'Vikram Rana',email:'admin@example.com',role:'ADMIN',phone:'9000000011'},
+ {name:'Super Admin',email:'state@example.com',role:'ADMIN',phone:'9000000012'}
+];
+async function main(){
+ await prisma.activityLog.deleteMany(); await prisma.notification.deleteMany(); await prisma.document.deleteMany(); await prisma.possession.deleteMany(); await prisma.rehabilitation.deleteMany(); await prisma.payment.deleteMany(); await prisma.larrResolution.deleteMany(); await prisma.objection.deleteMany(); await prisma.compensation.deleteMany(); await prisma.survey.deleteMany(); await prisma.landParcel.deleteMany(); await prisma.case.deleteMany(); await prisma.proposal.deleteMany(); await prisma.project.deleteMany(); await prisma.landownerProfile.deleteMany(); await prisma.cityVillage.deleteMany(); await prisma.user.deleteMany(); await prisma.district.deleteMany(); await prisma.state.deleteMany();
+ const tn=await prisma.state.create({data:{name:'Tamil Nadu',code:'TN'}}); const ka=await prisma.state.create({data:{name:'Karnataka',code:'KA'}});
+ const d1=await prisma.district.create({data:{name:'Madurai',code:'MDU',stateId:tn.id}}); const d2=await prisma.district.create({data:{name:'Trichy',code:'TRY',stateId:tn.id}}); const d3=await prisma.district.create({data:{name:'Salem',code:'SLM',stateId:tn.id}}); const d4=await prisma.district.create({data:{name:'Coimbatore',code:'CBE',stateId:tn.id}}); const d5=await prisma.district.create({data:{name:'Bengaluru Rural',code:'BR',stateId:ka.id}});
+ const cv=[['Kovilpatti','Thiruparankundram','Melur','Usilampatti'],['Srirangam','Lalgudi','Manachanallur','Thuraiyur'],['Attur','Omalur','Mettur','Yercaud'],['Pollachi','Mettupalayam','Valparai','Kinathukadavu'],['Devanahalli','Hoskote','Nelmangala','Doddaballapur']]; const dList=[d1,d2,d3,d4,d5]; for(let i=0;i<dList.length;i++){for(const name of cv[i]){await prisma.cityVillage.create({data:{name,districtId:dList[i].id}})}}
+ const users={}; for(const u of userData){let key;const email2=u.email.includes('2@');if(u.role==='ADMIN'&&u.email==='state@example.com'){key='ADMIN2'}else{key=u.role+(email2?'2':'')}let stateId,districtId;if(u.role==='DISTRICT'&&email2){stateId=ka.id}else if(u.role==='DISTRICT'||u.role==='LANDOWNER'){stateId=tn.id}if(u.role==='DISTRICT'&&email2){districtId=await prisma.district.findFirst({where:{code:'BR'}}).then(d=>d.id)}else if(u.role==='DISTRICT'||u.role==='LANDOWNER'){districtId=d1.id}users[key]=await prisma.user.create({data:{...u,passwordHash,stateId,districtId}})}
+ const district=users.DISTRICT,district2=users.DISTRICT2,l1=users.LANDOWNER,l2=users.LANDOWNER2,larr=users.LARR,larr2=users.LARR2,admin=users.ADMIN,admin2=users.ADMIN2,ministry=users.MINISTRY;
+ await prisma.landownerProfile.create({data:{userId:l1.id,address:'12 River Road, Fictional Nagar',village:'Kovilpatti',taluk:'Madurai South',districtId:d1.id,stateId:tn.id}}); await prisma.landownerProfile.create({data:{userId:l2.id,address:'44 Lake Road, Fictional Nagar',village:'Srirangam',taluk:'Trichy East',districtId:d2.id,stateId:tn.id}});
+ const specs=[['PRJ-100','NH-44 Widening — Madurai','Road','Widening corridor for safer transport',d1.id],['PRJ-101','Southern Rail Corridor','Railway','Fictional rail capacity expansion',d2.id],['PRJ-102','Green Power Transmission Line','Power','Transmission infrastructure',d3.id],['PRJ-103','Urban Ring Road','Urban Development','Outer ring road project',d4.id],['PRJ-104','Rural Connectivity Project','Road','Village connectivity improvements',d1.id]];
+ const projects=[];for(let i=0;i<specs.length;i++){const [projectCode,title,projectType,description,districtId]=specs[i];projects.push(await prisma.project.create({data:{projectCode,title,projectType,description,ministryId:admin.id,stateId:tn.id,districtId,estimatedBudget:120000000+i*35000000,areaRequired:120+i*45}}))}
+ const caseStatuses=['RECEIVED','ASSIGNED','SURVEY_COMPLETED','COMPENSATION_OFFERED','LANDOWNER_DECISION_PENDING','OBJECTION_RAISED','LARR_RESOLVED','PAYMENT_COMPLETED','RR_COMPLETED','COMPLETED']; const proposalStatuses=['SENT_TO_STATE','SENT_TO_STATE','FORWARDED_TO_DISTRICT','FORWARDED_TO_DISTRICT','CONVERTED_TO_CASE','REJECTED','SENT_TO_STATE','RETURNED_BY_STATE','FORWARDED_TO_DISTRICT','SUBMITTED']; const cases=[];
+ for(let i=0;i<10;i++){
+   const project=projects[i%5]; const proposal=await prisma.proposal.create({data:{proposalNumber:`LP-${1001+i}`,projectId:project.id,createdById:admin.id,title:`${project.title} — Package ${i+1}`,description:'Fictional proposal for demonstration of the Land Portal workflow.',stateId:tn.id,districtId:project.districtId,areaRequired:10+i,estimatedBudget:8000000+i*1200000,status:proposalStatuses[i]}});
+   await prisma.activityLog.create({data:{userId:admin.id,proposalId:proposal.id,action:'PROPOSAL_CREATED',description:'Proposal created'}});
+   const owner=i%2?l2:l1; const c=await prisma.case.create({data:{caseNumber:`CASE-${2001+i}`,proposalId:proposal.id,landownerId:owner.id,projectId:project.id,districtId:project.districtId,assignedOfficerId:district.id,status:caseStatuses[i]}}); cases.push(c);
+   await prisma.activityLog.create({data:{userId:district.id,caseId:c.id,action:'CASE_ASSIGNED',description:'Case assigned to District Officer'}});
+   if(i>=2){await prisma.landParcel.create({data:{caseId:c.id,surveyNumber:`SV-${5000+i}`,area:proposal.areaRequired,unit:'acres',latitude:9.9252+i*.01,longitude:78.1198+i*.01,landType:'Agricultural',address:'Fictional parcel'}});await prisma.survey.create({data:{caseId:c.id,surveyedById:district.id,surveyDate:new Date(Date.now()-i*86400000),measuredArea:proposal.areaRequired,latitude:9.9252+i*.01,longitude:78.1198+i*.01,notes:'Fictional field survey recorded.',status:'COMPLETED'}})}
+   if(i>=3){const decisions=['PENDING','PENDING','ACCEPTED','ACCEPTED','OBJECTED','ACCEPTED','ACCEPTED'];await prisma.compensation.create({data:{caseId:c.id,amount:3500000+i*425000,currency:'INR',basis:'Fictional market-value assessment',offeredAt:new Date(),decision:decisions[i%decisions.length],preparedById:district.id}})}
+   if(i===5){const o=await prisma.objection.create({data:{caseId:c.id,raisedById:owner.id,reason:'Compensation amount disputed',description:'Fictional objection requesting review of valuation.',status:'RESOLVED',resolvedAt:new Date()}});await prisma.larrResolution.create({data:{objectionId:o.id,caseId:c.id,officerId:larr.id,decision:'RESOLVE',remarks:'Fictional resolution confirms revised assessment pathway.',resolvedAt:new Date()}})}
+   if(i>=7){await prisma.payment.create({data:{caseId:c.id,amount:3500000+i*425000,paymentReference:`PAY-SEED-${i}`,status:'COMPLETED',paidAt:new Date()}})}
+   if(i>=8){await prisma.rehabilitation.create({data:{caseId:c.id,status:'COMPLETED',details:'Fictional R&R completed.',completedAt:new Date()}})}
+   if(i>=9){await prisma.possession.create({data:{caseId:c.id,status:'COMPLETED',possessionDate:new Date(),remarks:'Fictional possession completed.'}})}
+ }
+ const allUsers=[ministry,district,district2,l1,l2,larr,larr2,admin]; for(let i=0;i<24;i++){const u=allUsers[i%allUsers.length];await prisma.notification.create({data:{userId:u.id,title:`Land Portal update ${i+1}`,message:`Fictional notification ${i+1} for ${u.name}. Review the relevant workflow item.`,type:i%4===0?'ACTION_REQUIRED':i%3===0?'SUCCESS':'INFO',isRead:i%3===0}})}
+ for(let i=0;i<15;i++){const c=cases[i%cases.length];await prisma.document.create({data:{caseId:c.id,uploadedById:[district,district2,l1,larr,larr2,admin][i%6].id,name:`Document-${i+1}.pdf`,type:'Supporting Document',fileUrl:'#',mimeType:'application/pdf',size:1024+i*250}})}
+ for(let i=0;i<12;i++){const c=cases[i%cases.length];await prisma.activityLog.create({data:{userId:[admin,district,district2,l1,l2,larr,larr2,admin2][i%8].id,caseId:c.id,action:'WORKFLOW_NOTE',description:`Seed workflow activity ${i+1}`}})}
+ console.log('Seed complete: 9 users, 5 projects, 10 proposals, 10 cases, 24 notifications, 15 documents, 30+ activities.');
+}
+main().catch(e=>{console.error(e);process.exit(1)}).finally(()=>prisma.$disconnect());

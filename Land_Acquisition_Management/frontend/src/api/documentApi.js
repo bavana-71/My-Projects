@@ -1,0 +1,1 @@
+import {api} from './client';export const documentApi={list:()=>api.get('/documents'),add:d=>api.post('/documents',d),upload:form=>api.post('/documents/upload',form),fileUrl:id=>`${api.defaults.baseURL}/documents/${id}/file`,remove:id=>api.delete(`/documents/${id}`)};

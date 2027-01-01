@@ -1,0 +1,1 @@
+import {api} from './client';export const authApi={login:d=>api.post('/auth/login',d),me:()=>api.get('/auth/me'),logout:()=>api.post('/auth/logout'),register:d=>api.post('/auth/register',d),forgotPassword:d=>api.post('/auth/forgot-password',d),resetPassword:(token,d)=>api.post(`/auth/reset-password/${token}`,d)};

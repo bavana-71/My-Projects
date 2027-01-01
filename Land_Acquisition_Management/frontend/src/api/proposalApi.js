@@ -1,0 +1,1 @@
+import {api} from './client';export const proposalApi={list:p=>api.get('/proposals',{params:p}),get:id=>api.get(`/proposals/${id}`),create:d=>api.post('/proposals',d),forward:id=>api.post(`/proposals/${id}/forward`),review:(id,d)=>api.post(`/proposals/${id}/review`,d),return:(id,d)=>api.post(`/proposals/${id}/return`,d),passToState:d=>api.post('/proposals/pass-to-state',d)};

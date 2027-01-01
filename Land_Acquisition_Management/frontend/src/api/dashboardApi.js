@@ -1,0 +1,1 @@
+import {api} from './client';export const dashboardApi=role=>api.get(`/dashboard/${role.toLowerCase()}`);export const statesApi=()=>api.get('/states');export const projectsApi=()=>api.get('/projects');export const usersApi=()=>api.get('/users');

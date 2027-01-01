@@ -1,0 +1,440 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  MINISTRY
+  STATE
+  DISTRICT
+  LANDOWNER
+  LARR
+  ADMIN
+}
+
+enum ProposalStatus {
+  DRAFT
+  SUBMITTED
+  SENT_TO_STATE
+  UNDER_STATE_REVIEW
+  RETURNED_BY_STATE
+  FORWARDED_TO_DISTRICT
+  REJECTED
+  CONVERTED_TO_CASE
+}
+
+enum CaseStatus {
+  RECEIVED
+  ASSIGNED
+  SURVEY_PENDING
+  SURVEY_COMPLETED
+  COMPENSATION_PENDING
+  COMPENSATION_OFFERED
+  LANDOWNER_DECISION_PENDING
+  ACCEPTED
+  OBJECTION_RAISED
+  LARR_REVIEW
+  LARR_RESOLVED
+  PAYMENT_PENDING
+  PAYMENT_COMPLETED
+  RR_PENDING
+  RR_COMPLETED
+  POSSESSION_PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum CompensationDecision {
+  PENDING
+  ACCEPTED
+  OBJECTED
+}
+
+enum ObjectionStatus {
+  PENDING
+  UNDER_REVIEW
+  RESOLVED
+  REJECTED
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum RRStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum PossessionStatus {
+  PENDING
+  COMPLETED
+}
+
+enum NotificationType {
+  INFO
+  ACTION_REQUIRED
+  SUCCESS
+  WARNING
+}
+
+enum SurveyStatus {
+  DRAFT
+  COMPLETED
+}
+
+model User {
+  id                String   @id @default(cuid())
+  name              String
+  email             String   @unique
+  passwordHash      String
+  role              Role
+  phone             String?
+  isActive          Boolean  @default(true)
+  ministryType      String?
+  stateId           String?
+  districtId        String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  state             State?              @relation(fields: [stateId], references: [id])
+  district          District?           @relation(fields: [districtId], references: [id])
+  landownerProfile  LandownerProfile?
+  landownerCases Case[] @relation("LandownerCases")
+uploadedDocuments Document[] @relation("UploadedDocuments")
+  createdProposals  Proposal[]          @relation("ProposalCreator")
+  projects          Project[]           @relation("ProjectMinistry")
+  assignedCases     Case[]              @relation("AssignedOfficer")
+  surveys           Survey[]
+  compensations     Compensation[]      @relation("PreparedBy")
+  objections        Objection[]         @relation("RaisedBy")
+  resolutions       LarrResolution[]
+  notifications     Notification[]
+  activities        ActivityLog[]
+
+  @@index([role])
+  @@index([stateId])
+  @@index([districtId])
+}
+
+model State {
+  id         String     @id @default(cuid())
+  name       String
+  code       String     @unique
+  createdAt  DateTime   @default(now())
+  districts  District[]
+  users      User[]
+  projects   Project[]
+  proposals  Proposal[]
+}
+
+model District {
+  id                String             @id @default(cuid())
+  name              String
+  code              String             @unique
+  stateId           String
+  cases Case[]
+  createdAt         DateTime           @default(now())
+  state             State              @relation(fields: [stateId], references: [id])
+  users             User[]
+  projects          Project[]
+  proposals         Proposal[]
+  landownerProfiles LandownerProfile[]
+  cityVillages      CityVillage[]
+}
+
+model CityVillage {
+  id         String   @id @default(cuid())
+  name       String
+  districtId String
+  createdAt  DateTime @default(now())
+
+  district District @relation(fields: [districtId], references: [id])
+
+  @@index([districtId])
+}
+
+model AppSetting {
+  key       String   @id
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Project {
+  id              String    @id @default(cuid())
+  projectCode     String    @unique
+  title           String
+  projectType     String
+  ministryId      String
+  stateId         String
+  districtId      String
+  description     String
+  estimatedBudget Float
+  areaRequired    Float
+  status          String    @default("ACTIVE")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  ministry  User      @relation("ProjectMinistry", fields: [ministryId], references: [id])
+  state     State     @relation(fields: [stateId], references: [id])
+  district  District  @relation(fields: [districtId], references: [id])
+  proposals Proposal[]
+  cases     Case[]
+
+  @@index([stateId, districtId])
+}
+
+model Proposal {
+  id              String         @id @default(cuid())
+  proposalNumber  String         @unique
+  projectId       String
+  createdById     String
+  title           String
+  description     String
+  stateId         String
+  districtId      String
+  areaRequired    Float
+  estimatedBudget Float
+  agency          String?
+  status          ProposalStatus @default(DRAFT)
+  submittedAt     DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  project    Project      @relation(fields: [projectId], references: [id])
+  createdBy  User         @relation("ProposalCreator", fields: [createdById], references: [id])
+  state      State        @relation(fields: [stateId], references: [id])
+  district   District     @relation(fields: [districtId], references: [id])
+  cases      Case[]
+  activities ActivityLog[]
+
+  @@index([status])
+  @@index([createdById])
+  @@index([districtId])
+}
+
+model LandownerProfile {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  address    String
+  village    String
+  taluk      String
+  districtId String
+  stateId    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id])
+  district District  @relation(fields: [districtId], references: [id])
+}
+
+model LandParcel {
+  id           String   @id @default(cuid())
+  caseId       String   @unique
+  surveyNumber String
+  area         Float
+  unit         String
+  latitude     Float
+  longitude    Float
+  landType     String
+  address      String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  case Case @relation(fields: [caseId], references: [id])
+}
+
+model Case {
+  id                 String      @id @default(cuid())
+  caseNumber         String      @unique
+  proposalId         String
+  landownerId        String
+  projectId          String
+  districtId         String
+  assignedOfficerId  String?
+  status             CaseStatus  @default(RECEIVED)
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  proposal          Proposal           @relation(fields: [proposalId], references: [id])
+  landowner User @relation("LandownerCases", fields: [landownerId], references: [id])
+  project           Project            @relation(fields: [projectId], references: [id])
+  district          District           @relation(fields: [districtId], references: [id])
+  assignedOfficer   User?              @relation("AssignedOfficer", fields: [assignedOfficerId], references: [id])
+  parcel            LandParcel?
+  surveys           Survey[]
+  compensation     Compensation?
+  objections       Objection[]
+  larrResolutions  LarrResolution[]
+  payment          Payment?
+  rr               Rehabilitation?
+  possession       Possession?
+  documents        Document[]
+  activities       ActivityLog[]
+
+  @@index([status])
+  @@index([landownerId])
+  @@index([assignedOfficerId])
+  @@index([districtId])
+}
+
+model Survey {
+  id           String       @id @default(cuid())
+  caseId       String
+  surveyedById String
+  surveyDate   DateTime
+  measuredArea Float
+  latitude     Float
+  longitude    Float
+  notes        String
+  status       SurveyStatus @default(COMPLETED)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  case       Case @relation(fields: [caseId], references: [id])
+  surveyedBy User @relation(fields: [surveyedById], references: [id])
+
+  @@index([caseId])
+}
+
+model Compensation {
+  id          String              @id @default(cuid())
+  caseId      String              @unique
+  amount      Float
+  currency    String              @default("INR")
+  basis       String
+  offeredAt   DateTime
+  decision    CompensationDecision @default(PENDING)
+  decisionAt  DateTime?
+  preparedById String
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  case       Case @relation(fields: [caseId], references: [id])
+  preparedBy User @relation("PreparedBy", fields: [preparedById], references: [id])
+}
+
+model Objection {
+  id          String          @id @default(cuid())
+  caseId      String
+  raisedById  String
+  reason      String
+  description String
+  status      ObjectionStatus @default(PENDING)
+  raisedAt    DateTime        @default(now())
+  resolvedAt  DateTime?
+
+  case       Case           @relation(fields: [caseId], references: [id])
+  raisedBy   User           @relation("RaisedBy", fields: [raisedById], references: [id])
+  resolution LarrResolution?
+
+  @@index([status])
+}
+
+model LarrResolution {
+  id           String   @id @default(cuid())
+  objectionId  String   @unique
+  caseId       String
+  officerId    String
+  decision     String
+  remarks      String
+  resolvedAt   DateTime
+  createdAt    DateTime @default(now())
+
+  objection Objection @relation(fields: [objectionId], references: [id])
+  case      Case      @relation(fields: [caseId], references: [id])
+  officer   User      @relation(fields: [officerId], references: [id])
+}
+
+model Payment {
+  id               String        @id @default(cuid())
+  caseId           String        @unique
+  amount           Float
+  paymentReference String
+  status           PaymentStatus @default(PENDING)
+  paidAt           DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  case Case @relation(fields: [caseId], references: [id])
+}
+
+model Rehabilitation {
+  id          String   @id @default(cuid())
+  caseId      String   @unique
+  status      RRStatus @default(PENDING)
+  details     String
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  case Case @relation(fields: [caseId], references: [id])
+}
+
+model Possession {
+  id             String           @id @default(cuid())
+  caseId         String           @unique
+  status         PossessionStatus @default(PENDING)
+  possessionDate DateTime?
+  remarks        String
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  case Case @relation(fields: [caseId], references: [id])
+}
+
+model Document {
+  id           String   @id @default(cuid())
+  caseId       String
+  uploadedById String
+  name         String
+  type         String
+  fileUrl      String
+  mimeType     String
+  size         Int
+  createdAt    DateTime @default(now())
+
+  case     Case @relation(fields: [caseId], references: [id])
+  uploadedBy User @relation("UploadedDocuments", fields: [uploadedById], references: [id])
+  @@index([caseId])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      NotificationType @default(INFO)
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, isRead])
+}
+
+model ActivityLog {
+  id          String   @id @default(cuid())
+  userId      String
+  caseId      String?
+  proposalId  String?
+  action      String
+  description String
+  createdAt   DateTime @default(now())
+
+  user     User      @relation(fields: [userId], references: [id])
+  case     Case?     @relation(fields: [caseId], references: [id])
+  proposal Proposal? @relation(fields: [proposalId], references: [id])
+
+  @@index([caseId, createdAt])
+  @@index([proposalId, createdAt])
+}
