@@ -15,7 +15,7 @@ const STATS = [['6+', 'Competition wins'], ['2', 'Finals shortlists'], ['20+', '
 // Screenshots go in the "public" folder. Replace the repo links with yours.
 const PROJECTS = [
   { title: 'AI Chatbot for VCETians', line: 'Ask once. Find everything.', body: 'Helps students find rooms, the cafeteria and club updates in one chat.',
-    image: '/chatbot.png', repo: 'https://github.com/bavana-71', demo: '',
+    image: '/chatbot.png', repo: 'https://github.com/bavana-71/My-Projects/tree/main/VCET%20L-Block%20Chatbot', demo: '',
     tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'JSON', 'CORS', 'dotenv', 'npm'] },
   { title: 'Smart Campus Resource Booking', line: 'No double-booked halls. Just open slots.', body: 'Conflict-free booking for labs, halls and the auditorium.',
     image: '/booking.png', repo: 'https://github.com/bavana-71', demo: '',

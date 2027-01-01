@@ -9,9 +9,7 @@
 5. Test: Login with sample users.
 
 ## Sample Users
-- Admin: admin@campus.com / admin123
-- Student: student@campus.com / student123
-- Faculty: faculty@campus.com / faculty123
+Demo access: available on request.
 
 ## Features
 - Role dashboards

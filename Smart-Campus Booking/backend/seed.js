@@ -8,17 +8,17 @@ dotenv.config();
 const demoUsers = [
   {
     email: 'admin@campus.com',
-    password: 'admin123',
+    password: 'change-me',
     role: 'admin'
   },
   {
     email: 'student@campus.com',
-    password: 'student123',
+    password: 'change-me',
     role: 'student'
   },
   {
     email: 'faculty@campus.com',
-    password: 'faculty123',
+   password: 'change-me',
     role: 'faculty'
   }
 ];
