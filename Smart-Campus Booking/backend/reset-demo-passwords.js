@@ -4,9 +4,9 @@ const mongoose = require('mongoose');
 const User = require('./models/User');
 
 const demoAccounts = [
-  { email: 'student@campus.com', password: 'Student@123' },
-  { email: 'faculty@campus.com', password: 'Faculty@123' },
-  { email: 'admin@campus.com', password: 'Admin@123' }
+  { email: 'student@campus.com', password: 'student$@!13' },
+  { email: 'faculty@campus.com', password: 'faculty$@!13' },
+  { email: 'admin@campus.com', password: 'admin$@!13' }
 ];
 
 async function resetDemoPasswords() {

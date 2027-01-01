@@ -6,15 +6,15 @@ import { useNavigate } from 'react-router-dom';
 const accounts = {
   student: {
     email: 'student@campus.com',
-    password: 'Student@123'
+    password: 'student$@!13'
   },
   faculty: {
     email: 'faculty@campus.com',
-    password: 'Faculty@123'
+    password: 'faculty$@!13'
   },
   admin: {
     email: 'admin@campus.com',
-    password: 'Admin@123'
+    password: 'admin$@!13'
   }
 };
 
