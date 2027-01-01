@@ -18,11 +18,11 @@ const PROJECTS = [
     image: '/chatbot.png', repo: 'https://github.com/bavana-71/My-Projects/tree/main/VCET%20L-Block%20Chatbot', demo: '',
     tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'JSON', 'CORS', 'dotenv', 'npm'] },
   { title: 'Smart Campus Resource Booking', line: 'No double-booked halls. Just open slots.', body: 'Conflict-free booking for labs, halls and the auditorium.',
-    image: '/booking.png', repo: 'https://github.com/bavana-71', demo: '',
+    image: '/booking.png', repo: 'https://github.com/bavana-71/My-Projects/tree/main/Smart-Campus%20Booking', demo: '',
     tech: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST APIs', 'JSON'],
     tools: 'VS Code, npm, Git, GitHub' },
   { title: 'National Land Acquisition & Management System', line: 'Every parcel mapped. Every milestone visible.', body: 'A portal for transparent parcel verification and records.',
-    image: '/land.png', repo: 'https://github.com/bavana-71', demo: '',
+       image: '/land.png', repo: 'https://github.com/bavana-71/My-Projects/tree/main/Land_Acquisition_Management', demo: '',
     tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Workflow Automation'] }
 ];
 const SKILLS = [['Programming', 'Java, C, C++'], ['Web', 'HTML, JavaScript, React.js, Next.js, Node.js'], ['Database', 'MongoDB, MySQL'], ['Tools and deployment', 'Git, GitHub, n8n, Vercel, Render']];
