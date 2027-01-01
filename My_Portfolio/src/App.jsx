@@ -23,7 +23,7 @@ const PROJECTS = [
     tools: 'VS Code, npm, Git, GitHub' },
   { title: 'National Land Acquisition & Management System', line: 'Every parcel mapped. Every milestone visible.', body: 'A portal for transparent parcel verification and records.',
        image: '/land.png', repo: 'https://github.com/bavana-71/My-Projects/tree/main/Land_Acquisition_Management', demo: '',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Workflow Automation'] }
+        tech: ['React.js', 'Vite', 'React Router', 'Leaflet', 'Recharts', 'Axios', 'Node.js', 'Express.js', 'Prisma', 'JWT', 'Zod', 'REST APIs'] }
 ];
 const SKILLS = [['Programming', 'Java, C, C++'], ['Web', 'HTML, JavaScript, React.js, Next.js, Node.js'], ['Database', 'MongoDB, MySQL'], ['Tools and deployment', 'Git, GitHub, n8n, Vercel, Render']];
 const JOURNEY = [
